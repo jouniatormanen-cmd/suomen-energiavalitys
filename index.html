@@ -38,7 +38,41 @@ footer{background:#061a36}
  .audiences .grid{grid-template-columns:minmax(0,1fr)}
 }
 html,body{max-width:100%;overflow-x:clip}
-.brand img{display:block;width:clamp(190px,25vw,270px);height:auto;max-width:100%}.brand{flex-shrink:1;min-width:0}header .nav{min-width:0}@media(max-width:760px){.brand img{width:190px}.nav{align-items:center}} header{background:#fff!important;color:#0b2d58!important;border-bottom:1px solid #dbe8f5!important}header .brand{color:#0b2d58!important}header nav a{color:#0b2d58!important}header nav .btn{color:#fff!important}header .brand img{background:#fff} </style><meta name="revision" content="2026-12-19-v5"></head><body>
+.brand img{display:block;width:clamp(190px,25vw,270px);height:auto;max-width:100%}.brand{flex-shrink:1;min-width:0}header .nav{min-width:0}@media(max-width:760px){.brand img{width:190px}.nav{align-items:center}} header{background:#fff!important;color:#0b2d58!important;border-bottom:1px solid #dbe8f5!important}header .brand{color:#0b2d58!important}header nav a{color:#0b2d58!important}header nav .btn{color:#fff!important}header .brand img{background:#fff} 
+/* Mobile-first refinement: compact navigation, thumb-friendly actions */
+@media(max-width:760px){
+ header{position:sticky;top:0;z-index:20;box-shadow:0 3px 18px #082d4c15}
+ .wrap{padding-left:18px;padding-right:18px}
+ header .nav{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding-top:9px;padding-bottom:10px;min-height:0}
+ header .brand{align-self:flex-start}
+ header .brand img{width:180px;height:auto}
+ header nav{display:flex;width:100%;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+ header nav::-webkit-scrollbar{display:none}
+ header nav a{white-space:nowrap;flex:none;font-size:12px;padding:8px 7px;min-height:38px;display:inline-flex;align-items:center}
+ header nav .btn{padding:8px 11px;min-height:38px}
+ .hero .wrap{padding-top:45px;padding-bottom:44px;min-height:0}
+ .hero h1{font-size:clamp(34px,9.3vw,52px);line-height:1.08;letter-spacing:-.045em;margin:17px 0}
+ .hero p{font-size:16px;line-height:1.6}
+ .hero-actions{display:grid;grid-template-columns:1fr;gap:10px}
+ .hero-actions .btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:48px}
+ .hero .art{opacity:.38}
+ .hero .art svg{width:160%;height:100%;margin-left:-60%}
+ .audiences{padding:0 16px 20px}
+ .audiences .wrap{margin:0}
+ .audiences .grid{grid-template-columns:1fr;gap:10px}
+ .audience{padding:22px;border-radius:14px}
+ .section{padding:46px 0}
+ .section h2{font-size:clamp(29px,8vw,40px);line-height:1.14}
+ .grid,.steps,.contact{grid-template-columns:1fr;gap:14px}
+ .card{padding:22px;border-radius:14px}
+ .card h3{font-size:21px}
+ .step{padding-top:14px}
+ .person{padding:18px}
+ .dark-section .btn{display:block;text-align:center;min-height:48px}
+ footer{padding:24px 0}
+}
+@media(max-width:390px){header .brand img{width:160px}.hero h1{font-size:34px}.wrap{padding-left:15px;padding-right:15px}}
+</style><meta name="revision" content="2026-12-19-v5"></head><body>
 <header><div class="wrap nav"><a class="brand" href="#alku" aria-label="Suomen Energiavälitys, etusivu"><img src="logo.svg" alt="Suomen Energiavälitys" width="270" height="81"></a><nav aria-label="Päävalikko"><a href="#palvelut">Palvelut</a><a href="#toimintamalli">Toimintamalli</a><a href="#tiimi">Tiimi</a><a class="btn" href="#kartoitus">Ota yhteyttä</a></nav></div></header>
 <main id="alku"><section class="hero"><div class="wrap"><div><div class="eyebrow">YRITYSTEN ENERGIANSÄÄSTÖRATKAISUT</div><h1>Vähemmän energiakuluja.<br><em>Enemmän kannattavuutta.</em></h1><p>Autamme yrityksiä ja kiinteistönomistajia löytämään kannattavia energiaremontteja. Yhdistämme tarpeen, asiantuntevat toteuttajat ja selkeät investointilaskelmat.</p><div class="hero-actions"><a class="btn" href="#kartoitus">Keskustellaan kohteestasi</a><a class="btn outline" href="#toimintamalli">Näin toimimme</a></div></div><div class="art" aria-hidden="true"><svg viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#123b61"/><stop offset="1" stop-color="#008fe8"/></linearGradient></defs><rect width="1200" height="650" fill="url(#bg)"/><g fill="none" stroke="#a9e2ff" stroke-width="12" opacity=".65"><path d="M550 450h170V300h160V160h150"/><path d="M500 490h300V400h230"/><circle cx="550" cy="450" r="20"/><circle cx="880" cy="300" r="20"/><circle cx="1030" cy="160" r="20"/></g><g fill="#ffffff" opacity=".12"><rect x="610" y="110" width="150" height="160" rx="16"/><rect x="810" y="350" width="170" height="130" rx="16"/></g></svg></div></div></section>
 <section class="audiences"><div class="wrap grid"><article class="audience"><div class="kicker">01 / Yrityksille ja kiinteistöille</div><h3>Pienemmät energiakulut.</h3><p>Selvitämme lämmityksen ja kiinteistötekniikan parannusmahdollisuudet yhdessä teknisten kumppanien kanssa.</p><a href="#palvelut">Tutustu palveluihin →</a></article><article class="audience"><div class="kicker">02 / Toteutuskumppaneille</div><h3>Uusia asiakkaita energiaremontteihin.</h3><p>Haemme yhteistyöhön osaavia asennus- ja suunnitteluyrityksiä. Välityspalkkiosta sovitaan etukäteen.</p><a href="#kumppanit">Tutustu yhteistyöhön →</a></article></div></section>
