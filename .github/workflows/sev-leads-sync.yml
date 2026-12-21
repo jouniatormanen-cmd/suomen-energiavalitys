@@ -1,0 +1,21 @@
+name: SEV lead register sync
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 10 * * 0'
+permissions:
+  contents: read
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate and synchronize approved lead feed
+        env:
+          SUPABASE_URL: ${{ secrets.SEV_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SEV_SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/sync-sev-leads.mjs
