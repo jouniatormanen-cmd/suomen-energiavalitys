@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate and synchronize approved lead feed
+      - name: Test lead validation\n        run: node --test tests/sev-leads-sync.test.mjs\n      - name: Validate and synchronize approved lead feed
         env:
           SUPABASE_URL: ${{ secrets.SEV_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SEV_SUPABASE_SERVICE_ROLE_KEY }}
