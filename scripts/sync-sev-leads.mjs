@@ -17,10 +17,10 @@ for(const [i,raw] of feed.entries()){
  if(seen.has(lead_code))throw Error('Duplicate lead_code in feed: '+lead_code);
  seen.add(lead_code);
  const url=new URL(source_url);if(!['http:','https:'].includes(url.protocol))throw Error('Invalid source protocol');
- // New discoveries enter the review queue; no automatic sales approval.
+ // Automatically publish structurally validated leads; potential means not independently verified.
  const allowed=['lead_code','name','kind','province','municipality','address','segment','description','potential_reason','public_contact','source_url','source_checked_at','next_action'];
  const row=Object.fromEntries(allowed.filter(k=>raw[k]!==undefined&&raw[k]!==null).map(k=>[k,raw[k]]));
- row.region=provinceToRegion[province];row.verification='potential';row.review_status='pending';row.pipeline='new';
+ row.region=provinceToRegion[province];row.verification='potential';row.review_status='approved';row.pipeline='new';
  rows.push(row);
 }
 if(!rows.length){console.log('SEV: no new leads in feed; nothing to sync');process.exit(0)}
@@ -37,4 +37,4 @@ for(const row of rows){
  if(!response.ok)throw Error('Insert failed for '+row.lead_code+': HTTP '+response.status);
  inserted++;
 }
-console.log('SEV sync: added '+inserted+' pending leads; skipped '+skipped+' existing');
+console.log('SEV sync: added '+inserted+' leads; skipped '+skipped+' existing');
