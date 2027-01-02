@@ -45,6 +45,16 @@
 .property-note{font-size:12px!important;color:#52687b}
 @media(max-width:600px){.consumer-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.property-grid{grid-template-columns:1fr}.property-card{padding:10px}}
 .delivery-list{display:grid;grid-template-columns:1fr;gap:5px;margin:9px 0}
+.campaign-panel{background:white;border:1px solid #cbdceb;border-radius:11px;padding:12px;margin:12px 0}
+.campaign-panel summary{cursor:pointer;font-weight:750;color:#173c58}
+.campaign-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:10px 0}
+.campaign-link{font-size:12px;overflow-wrap:anywhere;display:block;margin:4px 0}
+.campaign-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,155px);align-items:center;gap:8px;padding:8px 10px;border:1px solid #dce5ef;border-radius:8px;background:#fff}
+.campaign-row strong{display:block;color:#173c58;font-size:14px}.campaign-row small{color:#52687b;font-size:12px}
+.campaign-row select{font:inherit;font-size:12px;border:1px solid #cbd9e5;border-radius:7px;padding:8px 5px;background:#f8fbfd;min-height:34px;width:100%}
+.campaign-offer{background:#eef6fb;padding:10px;border-radius:8px;margin:8px 0;color:#173c58;font-size:13px;line-height:1.55}
+.campaign-offer strong{display:block}
+.campaign-info{display:flex;flex-wrap:wrap;gap:9px;justify-content:space-between;font-size:13px;color:#173c58;margin:8px 0}
 .delivery-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,160px) minmax(112px,150px);align-items:center;gap:7px;background:#fff;border:1px solid #dce5ef;border-radius:8px;padding:8px 10px}
 .delivery-row strong{display:block;color:#173c58;font-size:14px;overflow-wrap:anywhere;line-height:1.35}
 .delivery-row small{color:#52687b;font-size:12px}
@@ -63,6 +73,18 @@
     <summary>Porvoon asiakashankinta – jakelurekisteri</summary>
     <p class="consumer-small">Oletuksena Ryhdin yhden asunnon pientalot eli omakotitalokohteet. Rajaa katu tai postinumero ja merkitse flyerin jakelu. Kaikki osoitteet eivät ole asiakasliidejä; tarkista jakelukelpoisuus ja ohita mainoskiellot.</p>
     <div class="delivery-kpi"><div><small>Omakotitalo-osoitteet</small><strong id="deliverySingle">—</strong></div><div><small>Pientalot yhteensä</small><strong id="deliveryDetached">—</strong></div><div><small>Suunniteltu</small><strong id="deliveryPlanned">—</strong></div><div><small>Jaettu</small><strong id="deliveryDone">—</strong></div></div>
+    <details class="campaign-panel" open id="porvoo-500-kampanja"><summary>Porvoo 500 – flyerjakelureitit</summary>
+      <p class="consumer-small">5 × 100 ensisijaista omakotitalo-osoitetta ja 10 varaosoitetta jokaisella reitillä. Varaosoitteita käytetään ainoastaan ohitettujen tilalle.</p>
+      <div class="campaign-offer"><strong>Flyerin lisäarvo: maksuton aurinkosähkön alkukartoitus</strong>Alustava arvio kohteeseen sopivasta järjestelmästä, mitoituksesta ja investoinnista. Jos naapurustosta löytyy useita kiinnostuneita, selvitetään yhteishankinnan mahdollinen etu. Ei ostositoumusta. Kampanjalinkeillä seurataan yhteydenottoja reiteittäin.</div>
+      <div class="filters"><label>Valitse jakelureitti<select id="campaignRoute"><option value="">Ladataan…</option></select></label></div>
+      <div class="campaign-info"><strong id="campaignProgress">—</strong><span id="campaignRouteInfo">—</span></div>
+      <div class="campaign-actions"><button type="button" class="consumer-secondary" id="campaignExport">Lataa reitin jakelulista (CSV)</button><button type="button" class="consumer-secondary" id="campaignResponse">Kirjaa kampanjavastaus</button></div>
+      <p class="consumer-small">Flyerin kampanjalinkki: <a class="consumer-source campaign-link" id="campaignLink" target="_blank" rel="noopener noreferrer"></a></p>
+      <p class="consumer-small" id="campaignMessage" role="status">Ladataan osoitteita…</p>
+      <div id="campaignStops" class="delivery-list"></div>
+      <div class="delivery-tools"><button type="button" class="consumer-secondary" id="campaignPrev" disabled>Edellinen</button><span id="campaignPage" class="consumer-small"></span><button type="button" class="consumer-secondary" id="campaignNext" disabled>Seuraava</button></div>
+      <p class="consumer-small">Järjestys perustuu rakennusosoitteiden sijaintiin ja lyhyisiin siirtymiin. Se ei ole navigaattorin tarkka kävelyreitti: noudata yleisiä kulkureittejä ja merkintöjä.</p>
+    </details>
     <div class="filters">
       <label>Postinumero<select id="deliveryPostcode"><option value="">Kaikki (28)</option><option value="01180">01180</option><option value="06100">06100</option><option value="06150">06150</option><option value="06200">06200</option><option value="06400">06400</option><option value="06450">06450</option><option value="06500">06500</option><option value="06530">06530</option><option value="06650">06650</option><option value="06750">06750</option><option value="06830">06830</option><option value="06850">06850</option><option value="06880">06880</option><option value="06950">06950</option><option value="07110">07110</option><option value="07130">07130</option><option value="07220">07220</option><option value="07280">07280</option><option value="07310">07310</option><option value="07320">07320</option><option value="07350">07350</option><option value="07360">07360</option><option value="07370">07370</option><option value="07390">07390</option><option value="07410">07410</option><option value="07450">07450</option><option value="07680">07680</option><option value="07750">07750</option></select></label>
       <label>Katu tai osoite<input id="deliverySearch" placeholder="Hae katu tai osoite" maxlength="100"></label>
@@ -158,6 +180,91 @@ const deliveryFields='id,postal_code,street_name,address_number,address_label,bu
 const deliveryTypes={unknown:'Tarkistettava',detached:'Pientalo',other:'Muu rakennus'};
 const deliveryStates={unreviewed:'Tarkistamatta',planned:'Suunniteltu',delivered:'Jaettu',blocked:'Ei mainoksia',excluded:'Ei jakeluun'};
 const deliverySize=12;
+let campaignRoutes=[],campaignStops=[],campaignPage=0,campaignVersion=0,campaignBusy=false;
+const campaignSize=12;
+const campaignBase='https://jouniatormanen-cmd.github.io/suomen-energiavalitys/';
+function campaignUrl(code){return campaignBase+'?kampanja='+encodeURIComponent(code)+'#kartoitus'}
+function campaignActive(){return campaignRoutes.find(r=>r.code===el('campaignRoute').value)}
+function campaignAddress(stop){return stop.sev_delivery_addresses}
+function campaignRender(){
+  const r=campaignActive(),start=campaignPage*campaignSize,items=campaignStops.slice(start,start+campaignSize);
+  if(!r)return;
+  const done=campaignStops.filter(s=>campaignAddress(s)?.delivery_status==='delivered').length;
+  el('campaignProgress').textContent=done+' / '+r.target_count+' flyeria jaettu';
+  el('campaignRouteInfo').textContent=r.postal_code+' · '+r.first_street+' – '+r.last_street;
+  el('campaignLink').textContent=campaignUrl(r.code);el('campaignLink').href=campaignUrl(r.code);
+  el('campaignStops').innerHTML=items.map(s=>{
+    const a=campaignAddress(s);if(!a)return '';
+    const role=s.is_reserve?'Varaosoite':'Ensisijainen';
+    return '<article class="campaign-row"><div><strong>'+s.stop_order+'. '+escapeHtml(a.address_label)+'</strong><small>'+escapeHtml(a.postal_code)+' · '+role+(a.distributed_on?' · '+escapeHtml(a.distributed_on):'')+'</small></div><select aria-label="Jakelutila, kohde '+s.stop_order+'" data-campaign-address="'+a.id+'">'+opt(deliveryStates,a.delivery_status)+'</select></article>';
+  }).join('')||'<p class="consumer-small">Ei osoitteita.</p>';
+  const totalPages=Math.ceil(campaignStops.length/campaignSize);
+  el('campaignPage').textContent=totalPages?(campaignPage+1)+' / '+totalPages:'0 / 0';
+  el('campaignPrev').disabled=campaignPage<=0;el('campaignNext').disabled=(campaignPage+1)*campaignSize>=campaignStops.length;
+  consumerMessage('campaignMessage',r.target_count+' ensisijaista + '+r.reserve_count+' varaosoitetta · '+(items.length?(start+1)+'–'+(start+items.length):'0')+' / '+campaignStops.length);
+  el('campaignExport').disabled=!campaignStops.length;
+  el('campaignResponse').disabled=false;
+}
+async function loadCampaignStops(reset=false){
+  if(reset)campaignPage=0;
+  const r=campaignActive(),v=++campaignVersion;
+  if(!r){el('campaignStops').textContent='';return}
+  consumerMessage('campaignMessage','Ladataan reittiä…');
+  el('campaignExport').disabled=true;el('campaignResponse').disabled=true;el('campaignPrev').disabled=true;el('campaignNext').disabled=true;
+  try{
+    const result=await sb.from('sev_delivery_campaign_stops').select('stop_order,is_reserve,sev_delivery_addresses!inner('+deliveryFields+')').eq('route_code',r.code).order('stop_order').limit(200);
+    if(v!==campaignVersion)return;
+    if(result.error)throw result.error;
+    campaignStops=result.data||[];campaignRender();
+  }catch(e){if(v===campaignVersion){campaignStops=[];el('campaignStops').textContent='';consumerMessage('campaignMessage','Reitin lataus epäonnistui.',true)}}
+}
+async function loadCampaignRoutes(){
+  const v=++campaignVersion;
+  try{
+    const r=await sb.from('sev_delivery_campaign_routes').select('*').eq('campaign_name','Porvoo 500').order('route_number');
+    if(v!==campaignVersion)return;if(r.error)throw r.error;
+    campaignRoutes=r.data||[];
+    const previous=el('campaignRoute').value;
+    el('campaignRoute').innerHTML=campaignRoutes.map(x=>'<option value="'+escapeHtml(x.code)+'">'+escapeHtml(x.route_number+'. '+x.title)+' · '+x.target_count+'</option>').join('')||'<option value="">Ei reittejä</option>';
+    if(campaignRoutes.some(x=>x.code===previous))el('campaignRoute').value=previous;
+    if(campaignRoutes.length)await loadCampaignStops(true);else consumerMessage('campaignMessage','Ei kampanjareittejä.');
+  }catch(e){if(v===campaignVersion)consumerMessage('campaignMessage','Kampanjareittien lataus epäonnistui.',true)}
+}
+el('campaignRoute').addEventListener('change',()=>loadCampaignStops(true));
+el('campaignPrev').addEventListener('click',()=>{if(campaignPage>0){campaignPage--;campaignRender()}});
+el('campaignNext').addEventListener('click',()=>{if((campaignPage+1)*campaignSize<campaignStops.length){campaignPage++;campaignRender()}});
+el('campaignStops').addEventListener('change',async e=>{
+  const field=e.target.closest('select[data-campaign-address]');if(!field||campaignBusy)return;
+  const s=campaignStops.find(x=>String(campaignAddress(x)?.id)===field.dataset.campaignAddress);if(!s)return;
+  const a=campaignAddress(s),old=a.delivery_status,next=field.value,v=campaignVersion;
+  if(!Object.hasOwn(deliveryStates,next)||old===next)return;
+  if(old==='blocked'&&next!=='blocked'&&!confirm('Poistetaanko osoitteen mainoskielto? Vain jos kielto on todistetusti poistettu.')){field.value=old;return}
+  if(next==='delivered'&&campaignStops.filter(x=>campaignAddress(x)?.delivery_status==='delivered').length>=campaignActive().target_count&&!confirm('Reitin 100 flyerin tavoite on jo täynnä. Merkitäänkö ylimääräinen jakelu silti?')){field.value=old;return}
+  campaignBusy=true;field.disabled=true;
+  try{
+    const p={delivery_status:next,distributed_on:next==='delivered'?deliveryDate():null,updated_at:new Date().toISOString()};
+    const result=await sb.from('sev_delivery_addresses').update(p).eq('id',a.id).select('id').single();
+    if(v!==campaignVersion)return;if(result.error||!result.data)throw new Error('update');
+    await loadCampaignStops();void loadDeliveryAddresses();
+  }catch(e){if(v===campaignVersion){field.value=old;field.disabled=false;consumerMessage('campaignMessage','Tallennus epäonnistui.',true)}}
+  finally{campaignBusy=false}
+});
+el('campaignExport').addEventListener('click',()=>{
+  const r=campaignActive();if(!r||!campaignStops.length)return;
+  const rows=campaignStops.filter(s=>{const a=campaignAddress(s);return a&&a.building_type==='detached'&&a.delivery_status!=='blocked'&&a.delivery_status!=='excluded'});
+  if(!rows.length){consumerMessage('campaignMessage','Ei jakeluun vietäviä osoitteita.',true);return}
+  const lines=[['Järjestys','Jakeluryhmä','Osoite','Postinumero','Kunta','Jakelutila','Kampanjakoodi','Kampanjalinkki'],...rows.map(s=>{const a=campaignAddress(s);return [s.stop_order,s.is_reserve?'Varaosoite':'Ensisijainen',a.address_label,a.postal_code,'Porvoo',deliveryStates[a.delivery_status],r.code,campaignUrl(r.code)]})];
+  const blob=new Blob(['\ufeff'+lines.map(a=>a.map(deliveryCSVCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='SEV_'+r.code+'_jakelureitti.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  consumerMessage('campaignMessage',rows.length+' osoitetta ladattu. Käytä varaosoitteita vain tarvittaessa, ohita mainoskiellot.');
+});
+el('campaignResponse').addEventListener('click',()=>{
+  const r=campaignActive();if(!r)return;consumerOpenEditor();consumerForm.elements.source.value='campaign_reply';consumerForm.elements.source_detail.value='Porvoo 500 / '+r.code;
+  const area=consumerAreas.find(a=>a.name===(r.route_number<=2?'Huhtinen':'Kevätkumpu'));if(area)consumerForm.elements.area_id.value=area.id;
+  consumerForm.elements.property_type.value='detached';
+});
+function clearCampaign(){++campaignVersion;campaignRoutes=[];campaignStops=[];campaignPage=0;el('campaignStops').textContent='';el('campaignRoute').innerHTML='<option value="">Ladataan…</option>';el('campaignProgress').textContent='—';el('campaignRouteInfo').textContent='—';el('campaignLink').removeAttribute('href');el('campaignLink').textContent='';el('campaignPage').textContent='';el('campaignMessage').textContent='';el('campaignExport').disabled=true;el('campaignResponse').disabled=true;}
+
 let deliveryRows=[],deliveryPage=0,deliveryCount=0,deliveryVersion=0,deliverySearchTimer,deliveryBusy=false;
 function deliveryCriteria(){return {postcode:el('deliveryPostcode').value,search:el('deliverySearch').value.trim(),type:el('deliveryType').value,state:el('deliveryState').value}}
 function deliveryQuery(criteria,fields=deliveryFields,exact=false){
@@ -250,7 +357,7 @@ el('deliveryExport').addEventListener('click',async ()=>{
   }catch(e){consumerMessage('deliveryMessage',e?.message||'CSV-vienti epäonnistui.',true)}
   finally{deliveryBusy=false;el('deliveryExport').disabled=false}
 });
-function clearDelivery(){++deliveryVersion;clearTimeout(deliverySearchTimer);deliveryRows=[];deliveryPage=0;deliveryCount=0;el('deliveryList').textContent='';el('deliveryMessage').textContent='';['deliveryTotal','deliveryPlanned','deliveryDone','deliveryDetached','deliverySingle'].forEach(id=>el(id).textContent='—');el('deliveryPage').textContent='';for(const id of ['deliveryPostcode','deliverySearch','deliveryState'])el(id).value='';el('deliveryType').value='single';}
+function clearDelivery(){clearCampaign();++deliveryVersion;clearTimeout(deliverySearchTimer);deliveryRows=[];deliveryPage=0;deliveryCount=0;el('deliveryList').textContent='';el('deliveryMessage').textContent='';['deliveryTotal','deliveryPlanned','deliveryDone','deliveryDetached','deliverySingle'].forEach(id=>el(id).textContent='—');el('deliveryPage').textContent='';for(const id of ['deliveryPostcode','deliverySearch','deliveryState'])el(id).value='';el('deliveryType').value='single';}
 
 const propertyLabels={new:'Selvitettävä',reviewed:'Tarkasteltu',excluded:'Ei jatkoon'};
 function propertyRender(reset=false){
@@ -344,7 +451,7 @@ function consumerRenderLeads(){
 }
 async function loadConsumerPilot(){
   const version=++consumerLoadVersion;
-  void loadDeliveryAddresses(true);void loadPropertyCandidates();
+  void loadDeliveryAddresses(true);void loadCampaignRoutes();void loadPropertyCandidates();
   consumerMessage('consumerLoadStatus','Ladataan rekisteriä…');
   try{
     const [areas,leadsResult]=await Promise.all([sb.from('sev_consumer_areas').select('*').eq('municipality','Porvoo').order('name'),sb.from('sev_consumer_leads').select('*').order('created_at',{ascending:false})]);
