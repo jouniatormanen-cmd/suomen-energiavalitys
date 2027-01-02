@@ -44,12 +44,38 @@
 .property-actions select{font:inherit;font-size:12px;max-width:100%;padding:6px;border:1px solid #cbd9e5;border-radius:7px;background:white;color:#173c58}
 .property-note{font-size:12px!important;color:#52687b}
 @media(max-width:600px){.consumer-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.property-grid{grid-template-columns:1fr}.property-card{padding:10px}}
+.delivery-list{display:grid;grid-template-columns:1fr;gap:5px;margin:9px 0}
+.delivery-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,160px) minmax(112px,150px);align-items:center;gap:7px;background:#fff;border:1px solid #dce5ef;border-radius:8px;padding:8px 10px}
+.delivery-row strong{display:block;color:#173c58;font-size:14px;overflow-wrap:anywhere;line-height:1.35}
+.delivery-row small{color:#52687b;font-size:12px}
+.delivery-row select{font:inherit;font-size:12px;border:1px solid #cbd9e5;border-radius:7px;background:#f8fbfd;padding:8px 5px;width:100%;color:#173c58}
+.delivery-tools{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:10px 0}
+.delivery-tools .consumer-secondary{min-height:37px;padding:7px 10px}
+.delivery-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.delivery-kpi>div{background:white;border:1px solid #dce5ef;border-radius:9px;padding:9px}.delivery-kpi small{display:block;font-size:11px;color:#52687b}.delivery-kpi strong{display:block;font-size:19px;color:#173c58;line-height:1.3}
+@media(max-width:600px){.delivery-row{grid-template-columns:1fr 1fr;padding:9px;gap:6px}.delivery-address{grid-column:1/-1}.delivery-row select{min-height:34px}.delivery-kpi>div{padding:7px}.delivery-kpi strong{font-size:16px}}
 </style></head><body><header><strong>SUOMEN ENERGIAVÄLITYS</strong></header><main><section id="auth" class="card auth"><div class="eyebrow">Turvallinen kirjautuminen</div><h1 style="font-size:35px">SEV Intra</h1><p>Kirjaudu henkilökohtaisella SEV-tunnuksellasi.</p><form id="loginForm"><label for="email">Sähköposti</label><input id="email" type="email" autocomplete="username" required><label for="password">Salasana</label><input id="password" type="password" autocomplete="current-password" required><button>Kirjaudu sisään</button></form><button type="button" class="linkbutton" id="forgot">Unohtuiko salasana?</button><form id="resetForm" class="hidden"><label for="resetEmail">Sähköposti palautusta varten</label><input id="resetEmail" type="email" required><button>Lähetä palautuslinkki</button></form><form id="newPasswordForm" class="hidden"><label for="newPassword">Uusi salasana (vähintään 12 merkkiä)</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><button>Tallenna uusi salasana</button></form><p id="status" role="status"></p></section><section id="workspace" class="hidden"><div class="topline"><div><div class="eyebrow">Henkilöstön työtila</div><h1>Työpöytä</h1><p class="lead" id="welcome">Myynnin tilanne yhdessä näkymässä.</p></div><button class="signout" id="logout" type="button">Kirjaudu ulos</button></div><nav class="tabs" aria-label="Intran osiot"><a href="#tilanne">Tilannekuva</a><a href="#alueet">Myyntialueet</a><a href="#liiditutka">Liiditutka</a><a href="#yksityisasiakkaat">Yksityisasiakkaat</a><a href="#tavoitteet">Tavoitteet</a><a href="#akatemia">Akatemia</a><a href="#viikkoraportti">Viikkoraportti</a><a href="#vittuilupuhelin">Vittuilupuhelin ☎</a></nav><section id="paivan-aloitus" class="card" style="margin:14px 0 20px"><div class="eyebrow">Oma työpäivä</div><h2 style="margin-top:12px">Hyvä työpäivä alkaa tästä</h2><p>Selkeä seuraava askel, oikeat asiakastarpeet ja apua koko tiimiltä. Ei turhaa numeropainetta.</p><div class="daygrid"><article><span>Hyväksyttyjä kohteita</span><strong id="dayApproved">—</strong><small>Myyntityöhön valmiita</small></article><article><span>Odottavat yhteydenottoa</span><strong id="dayFresh">—</strong><small>Uudet hyväksytyt kohteet</small></article><article><span>Seuraava askel</span><strong id="dayNext" style="font-size:17px">Ladataan…</strong><small id="dayNextInfo">Valitse sopiva asiakas</small></article></div><div class="quickactions"><a href="#liiditutka">Avaa Liiditutka</a><a href="#yksityisasiakkaat">Yksityisasiakkaat</a><a href="#vittuilupuhelin">Kysy porukalta ☎</a><a href="#tavoitteet">Omat tavoitteet</a></div><p class="muted" style="font-size:13px;margin-bottom:0">Asiakas ensin: selvitä asiakkaan tarve, sovi seuraava askel ja kirjaa yhteydenotto. Hyvä palvelu on tärkeämpi kuin pelkkä kontaktimäärä.</p></section><section id="viikkoraportti" class="card" style="margin:20px 0;border:1px solid #c7dce9"><div class="eyebrow">Valtakunnallinen liidihaku · viikkoraportti</div><h2 style="margin:12px 0">SEV:n viikkoraportti</h2><p id="weeklyReportStatus" role="status" style="font-weight:700;color:#173c58">Raporttia ei ole vielä toimitettu Intraan.</p><p>Raportti julkaistaan tähän vasta, kun sen lähteet ja tiedot on tarkistettu. Pelkkä ajastettu haku ei tarkoita, että raportti olisi toimitettu.</p><div class="daygrid"><article><span>Viikkoraportteja toimitettu</span><strong>0</strong><small>Ei vielä julkaistua raporttia</small></article><article><span>Liidirekisterissä</span><strong id="reportLeadCount">—</strong><small>Tallennetut kohteet</small></article><article><span>Raportin lähteet</span><strong style="font-size:17px">Ei vielä</strong><small>Lähdeviitteet lisätään toimitettuun raporttiin</small></article></div><h3>Ensimmäisen kartoituksen asiakaskortit</h3><p>Alustavat, lähteistetyt kumppaniehdokkaat. Ei vielä hyväksyttyjä myyntiliidejä.</p><div class="filters"><label>Myyntialue<select id="reportRegion"><option value="">Koko Suomi</option><option>Etelä-Suomi</option><option>Lounais- ja Länsi-Suomi</option><option>Pohjanmaa ja Keski-Suomi</option><option>Itä- ja Kaakkois-Suomi</option><option>Pohjois-Suomi</option></select></label><label>Asiakasryhmä<select id="reportGroup"><option value="">Kaikki ryhmät</option><option value="supplier">Kumppanit</option><option value="buyer">Asiakkaat</option><option value="energy_company">Energiayhtiöt</option></select></label><label>Segmentti<select id="reportSegment"></select></label><label>Hae<input id="reportSearch" placeholder="Yritys tai kunta"></label></div><p id="reportCount" role="status"></p><div id="reportCandidates"></div><h3>Raportin myyntialueet</h3><p>Etelä-Suomi · Lounais- ja Länsi-Suomi · Pohjanmaa ja Keski-Suomi · Itä- ja Kaakkois-Suomi · Pohjois-Suomi</p><p class="muted" style="font-size:13px">Viikoittainen liidihaku on ajastettu sunnuntaisin klo 12. Raportin automaattinen tallennus Intraan ei ole vielä käytössä.</p></section><section id="tilanne"><h2>Myynnin tilannekuva</h2><div class="stats"><article><span>Liidejä yhteensä</span><strong id="metricTotal">—</strong></article><article><span>Uusia</span><strong id="metricNew">—</strong></article><article><span>Kontaktoitu</span><strong id="metricContacted">—</strong></article><article><span>Neuvottelussa</span><strong id="metricNegotiating">—</strong></article></div><p id="dashboardStatus" class="muted" role="status">Ladataan tietoja…</p></section><div class="dashboard"><section id="alueet" class="card"><div class="sectionhead"><div><div class="eyebrow">Alueellinen työskentely</div><h2>Myyntialueet</h2></div></div><p>Valitse myyntialue. Näet alueen liidit työlistalla.</p><div class="regions" id="regionButtons"></div><div class="mapnote">Aluekartta on tässä vaiheessa aluevalitsin, ei vielä kohteiden sijaintikartta. Kohteiden tarkat sijainnit avataan karttapalveluun erikseen.</div></section><section id="tyolista" class="card" style="display:none" aria-hidden="true"><div class="sectionhead"><div><div class="eyebrow">Päivittäinen työ</div><h2>Työlista</h2></div><a class="action" href="../liiditutka/">Avaa koko Liiditutka</a></div><div class="filters"><label>Myyntitila<select id="stageFilter"><option value="">Kaikki</option><option value="new">Uudet</option><option value="assigned">Vastuussa</option><option value="contacted">Kontaktoitu</option><option value="negotiating">Neuvottelussa</option><option value="won">Voitettu</option></select></label><label>Hae<input id="leadSearch" placeholder="Yritys tai kunta"></label></div><div id="workItems" class="workitems"></div></section></div><section id="liiditutka" class="card" style="margin-top:22px"><div class="eyebrow">SEV Intra · Myynti</div><h2>Asiakasrekisteri</h2><p>Valitse asiakasryhmä, rajaa aluetta tai hae nimellä. Avaa kohdekortti nähdäksesi tarkemmat tiedot.</p><div id="ltOverview" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0"></div><div class="filters" style="margin-top:12px"><label>Myyntialue<select id="ltRegion"><option value="">Koko Suomi</option></select></label><label>Hae kohdetta<input id="ltSearch" placeholder="Yritys, kunta tai palvelu"></label></div><div id="ltMoreFilters" style="margin-top:8px"><div class="filters"><label>Maakunta<select id="ltProvince"><option value="">Kaikki maakunnat</option></select></label><label>Segmentti<select id="ltSegment"><option value="">Kaikki segmentit</option></select></label><label>Myyntitila<select id="ltStage"><option value="">Kaikki tilat</option><option value="new">Uusi</option><option value="assigned">Vastuussa</option><option value="contacted">Kontaktoitu</option><option value="negotiating">Neuvottelussa</option><option value="won">Voitettu</option><option value="lost">Ei toteutunut</option></select></label></div></div><p id="leadRegisterStatus" role="status">Ladataan kohteita…</p><div id="ltCount" style="font-weight:750;margin:12px 0"></div><div id="ltCards" style="display:grid;gap:10px"></div></section>
 <section id="yksityisasiakkaat" class="card" style="margin-top:22px" aria-labelledby="consumerTitle">
   <div class="sectionhead"><div><h2 id="consumerTitle">Yksityisasiakkaat</h2><p class="consumer-subtitle">Porvoon pilotti · Etelä-Suomi</p></div><button type="button" class="consumer-primary" id="consumerAdd">Lisää asiakas</button></div>
-  <div class="consumer-stats" aria-label="Pilotin tilanne"><div><span>Kiinteistökohteita</span><strong id="propertyCount">—</strong></div><div><span>Alueita</span><strong id="consumerAreaCount">—</strong></div><div><span>Asiakasliidejä</span><strong id="consumerLeadCount">—</strong></div><div><span>Tarjouksia / kauppoja</span><strong id="consumerSalesCount">—</strong></div></div>
+  <div class="consumer-stats" aria-label="Pilotin tilanne"><div><span>Jakeluosoitteita</span><strong id="deliveryTotal">—</strong></div><div><span>Alueita</span><strong id="consumerAreaCount">—</strong></div><div><span>Asiakasliidejä</span><strong id="consumerLeadCount">—</strong></div><div><span>Tarjouksia / kauppoja</span><strong id="consumerSalesCount">—</strong></div></div>
   <p id="consumerLoadStatus" role="status" class="consumer-small">Ladataan rekisteriä…</p>
-  <details class="consumer-panel" open><summary>Kartoitettavat kiinteistöt <span class="consumer-small">(kohdelista)</span></summary>
+  <details class="consumer-panel" open id="porvoo-jakelurekisteri">
+    <summary>Porvoon asiakashankinta – jakelurekisteri</summary>
+    <p class="consumer-small">Todelliset rakennusosoitteet koko Porvoon kunnasta. Rajaa katu tai postinumero, tarkista rakennustyyppi ja merkitse flyerin jakelu. Osoitteet eivät ole henkilönimiä, vahvistettuja omakotitaloja tai asiakasliidejä. Ei mainoksia -kiellot ohitetaan.</p>
+    <div class="delivery-kpi"><div><small>Suunniteltu</small><strong id="deliveryPlanned">—</strong></div><div><small>Jaettu</small><strong id="deliveryDone">—</strong></div><div><small>Merkityt pientalot</small><strong id="deliveryDetached">—</strong></div></div>
+    <div class="filters">
+      <label>Postinumero<select id="deliveryPostcode"><option value="">Kaikki (28)</option><option value="01180">01180</option><option value="06100">06100</option><option value="06150">06150</option><option value="06200">06200</option><option value="06400">06400</option><option value="06450">06450</option><option value="06500">06500</option><option value="06530">06530</option><option value="06650">06650</option><option value="06750">06750</option><option value="06830">06830</option><option value="06850">06850</option><option value="06880">06880</option><option value="06950">06950</option><option value="07110">07110</option><option value="07130">07130</option><option value="07220">07220</option><option value="07280">07280</option><option value="07310">07310</option><option value="07320">07320</option><option value="07350">07350</option><option value="07360">07360</option><option value="07370">07370</option><option value="07390">07390</option><option value="07410">07410</option><option value="07450">07450</option><option value="07680">07680</option><option value="07750">07750</option></select></label>
+      <label>Katu tai osoite<input id="deliverySearch" placeholder="Hae katu tai osoite" maxlength="100"></label>
+      <label>Rakennustyyppi<select id="deliveryType"><option value="">Kaikki</option><option value="unknown">Tarkistettava</option><option value="detached">Pientalo</option><option value="other">Muu</option></select></label>
+      <label>Jakelutila<select id="deliveryState"><option value="">Kaikki</option><option value="unreviewed">Tarkistamatta</option><option value="planned">Suunniteltu</option><option value="delivered">Jaettu</option><option value="blocked">Ei mainoksia</option><option value="excluded">Ei jakeluun</option></select></label>
+    </div>
+    <p id="deliveryMessage" role="status" class="consumer-small">Ladataan jakeluosoitteita…</p>
+    <div id="deliveryList" class="delivery-list"></div>
+    <div class="delivery-tools"><button type="button" class="consumer-secondary" id="deliveryPrev" disabled>Edellinen</button><span id="deliveryPage" class="consumer-small"></span><button type="button" class="consumer-secondary" id="deliveryNext" disabled>Seuraava</button></div>
+    <div class="delivery-tools"><button type="button" id="deliveryPlanPage" class="consumer-secondary">Suunnittele näkyvät</button><button type="button" id="deliveryExport" class="consumer-secondary">Lataa rajattu jakelulista (CSV)</button></div>
+    <p class="consumer-small">Lähde: Suomen ympäristökeskus (Syke), Ryhti rakennusten osoitteet, CC BY 4.0. <a class="consumer-source" href="https://github.com/ubigu/finnish-open-addresses/blob/b56345d4766fbad09ef09fe8ca5bafb9fca60ca7/data/638.csv" target="_blank" rel="noopener noreferrer">Avoin aineistojulkaisu 22.10.2025</a>. Aineisto sisältää myös muita rakennuksia; ajantasaisuus ja osoitteiden soveltuvuus tarkistettava. Aineistosta on poistettu rinnakkaisosoitteet, päällekkäisyydet ja tunnistetiedot.</p>
+  </details>
+  <details class="consumer-panel"><summary>Myynti-ilmoituksista löydetyt omakotitalot (<span id="propertyCount">—</span>)</summary>
     <p class="consumer-small">Porvoon yksittäiset omakotitalokohteet julkisista kiinteistöilmoituksista. Kohteiden aurinkosoveltuvuutta, nykyistä myyntitilannetta tai asiakkaan kiinnostusta ei ole vahvistettu. Omistaja- ja yhteystietoja ei kerätä.</p>
     <div class="filters"><label>Alue<select id="propertyFilterArea"><option value="">Kaikki alueet</option></select></label><label>Kartoitustila<select id="propertyFilterStatus"><option value="">Kaikki tilat</option><option value="new">Selvitettävä</option><option value="reviewed">Tarkasteltu</option><option value="excluded">Ei jatkoon</option></select></label></div>
     <p id="propertyStatus" role="status" class="consumer-small">Ladataan kohteita…</p>
@@ -128,6 +154,101 @@ function renderReportCards(){const group=el('reportGroup').value,select=el('repo
 
 let consumerAreas=[],consumerLeads=[],consumerLoadVersion=0,consumerSaveBusy=false;
 let propertyCandidates=[],propertyLimit=8,propertyVersion=0;
+const deliveryFields='id,postal_code,street_name,address_number,address_label,building_type,delivery_status,distributed_on,building_type_source';
+const deliveryTypes={unknown:'Tarkistettava',detached:'Pientalo',other:'Muu rakennus'};
+const deliveryStates={unreviewed:'Tarkistamatta',planned:'Suunniteltu',delivered:'Jaettu',blocked:'Ei mainoksia',excluded:'Ei jakeluun'};
+const deliverySize=12;
+let deliveryRows=[],deliveryPage=0,deliveryCount=0,deliveryVersion=0,deliverySearchTimer,deliveryBusy=false;
+function deliveryCriteria(){return {postcode:el('deliveryPostcode').value,search:el('deliverySearch').value.trim(),type:el('deliveryType').value,state:el('deliveryState').value}}
+function deliveryQuery(criteria,fields=deliveryFields,exact=false){
+  let q=sb.from('sev_delivery_addresses').select(fields,exact?{count:'exact'}:{});
+  if(criteria.postcode)q=q.eq('postal_code',criteria.postcode);
+  if(criteria.search)q=q.ilike('address_label','%'+criteria.search.replace(/[%_]/g,'')+'%');
+  if(criteria.type)q=q.eq('building_type',criteria.type);
+  if(criteria.state)q=q.eq('delivery_status',criteria.state);
+  return q;
+}
+async function loadDeliveryOverview(){
+  const v=deliveryVersion;
+  try{
+    const [all,planned,done,detached]=await Promise.all([
+      sb.from('sev_delivery_addresses').select('id',{count:'exact',head:true}),
+      sb.from('sev_delivery_addresses').select('id',{count:'exact',head:true}).eq('delivery_status','planned'),
+      sb.from('sev_delivery_addresses').select('id',{count:'exact',head:true}).eq('delivery_status','delivered'),
+      sb.from('sev_delivery_addresses').select('id',{count:'exact',head:true}).eq('building_type','detached')
+    ]);
+    if(v!==deliveryVersion)return;
+    for(const [id,r] of [['deliveryTotal',all],['deliveryPlanned',planned],['deliveryDone',done],['deliveryDetached',detached]])el(id).textContent=r.error?'—':Number(r.count||0).toLocaleString('fi-FI');
+  }catch(e){if(v===deliveryVersion)el('deliveryTotal').textContent='—'}
+}
+function deliveryRender(){
+  el('deliveryList').innerHTML=deliveryRows.map(r=>'<article class="delivery-row"><div class="delivery-address"><strong>'+escapeHtml(r.address_label)+'</strong><small>'+escapeHtml(r.postal_code)+' Porvoo'+(r.distributed_on?' · Jaettu '+escapeHtml(r.distributed_on):'')+'</small>'+(r.building_type==='detached'&&r.building_type_source&&/^https:\/\//.test(r.building_type_source)?' · <a class="consumer-source" href="'+escapeHtml(r.building_type_source)+'" target="_blank" rel="noopener noreferrer">Rakennustyypin lähde</a>':'')+'</div><select aria-label="Rakennustyyppi" data-delivery-type="'+r.id+'">'+opt(deliveryTypes,r.building_type)+'</select><select aria-label="Jakelutila" data-delivery-state="'+r.id+'">'+opt(deliveryStates,r.delivery_status)+'</select></article>').join('')||'<p class="consumer-small">Ei hakuehtoja vastaavia osoitteita.</p>';
+  const totalPages=Math.ceil(deliveryCount/deliverySize);
+  el('deliveryPage').textContent=totalPages?(deliveryPage+1)+' / '+totalPages:'0 / 0';
+  el('deliveryPrev').disabled=deliveryPage<=0;el('deliveryNext').disabled=(deliveryPage+1)*deliverySize>=deliveryCount;
+  el('deliveryPlanPage').disabled=!deliveryRows.some(r=>r.delivery_status==='unreviewed'&&r.building_type!=='other');
+  consumerMessage('deliveryMessage',deliveryCount.toLocaleString('fi-FI')+' osoitetta'+(deliveryRows.length?' · näytetään '+(deliveryPage*deliverySize+1)+'–'+(deliveryPage*deliverySize+deliveryRows.length):''));
+}
+async function loadDeliveryAddresses(reset=false){
+  if(reset)deliveryPage=0;
+  const v=++deliveryVersion,criteria=deliveryCriteria(),start=deliveryPage*deliverySize;
+  el('deliveryPrev').disabled=true;el('deliveryNext').disabled=true;el('deliveryPlanPage').disabled=true;
+  consumerMessage('deliveryMessage','Ladataan jakeluosoitteita…');
+  try{
+    const r=await deliveryQuery(criteria,deliveryFields,true).order('postal_code').order('street_name').order('id').range(start,start+deliverySize-1);
+    if(v!==deliveryVersion)return;
+    if(r.error)throw r.error;
+    deliveryRows=r.data||[];deliveryCount=r.count||0;
+    if(deliveryPage>0&&!deliveryRows.length){deliveryPage=Math.max(0,Math.ceil(deliveryCount/deliverySize)-1);return loadDeliveryAddresses()}
+    deliveryRender();void loadDeliveryOverview();
+  }catch(e){if(v===deliveryVersion){deliveryRows=[];el('deliveryList').textContent='';consumerMessage('deliveryMessage','Jakelurekisterin lataus epäonnistui. Päivitä sivu tai kirjaudu uudelleen.',true)}}
+}
+const deliveryDate=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Helsinki'});
+for(const id of ['deliveryPostcode','deliveryType','deliveryState'])el(id).addEventListener('change',()=>loadDeliveryAddresses(true));
+el('deliverySearch').addEventListener('input',()=>{clearTimeout(deliverySearchTimer);deliverySearchTimer=setTimeout(()=>loadDeliveryAddresses(true),300)});
+el('deliveryPrev').addEventListener('click',()=>{if(deliveryPage>0){deliveryPage--;void loadDeliveryAddresses()}});
+el('deliveryNext').addEventListener('click',()=>{if((deliveryPage+1)*deliverySize<deliveryCount){deliveryPage++;void loadDeliveryAddresses()}});
+el('deliveryList').addEventListener('change',async e=>{
+  const field=e.target.closest('select[data-delivery-type],select[data-delivery-state]');if(!field||deliveryBusy)return;
+  const isType=field.hasAttribute('data-delivery-type'),id=field.dataset.deliveryType||field.dataset.deliveryState,item=deliveryRows.find(r=>String(r.id)===id);if(!item)return;
+  const old=isType?item.building_type:item.delivery_status,next=field.value,v=deliveryVersion;
+  if(!Object.hasOwn(isType?deliveryTypes:deliveryStates,next))return;
+  if(!isType&&item.delivery_status==='blocked'&&next!=='blocked'&&!confirm('Poistetaanko osoitteen ei mainoksia -merkintä? Vain jos kielto on todistetusti poistettu.')){field.value=old;return}
+  if(!isType&&next==='delivered'&&item.building_type==='other'&&!confirm('Kohde on merkitty muuksi rakennukseksi. Merkitäänkö jakelu silti?')){field.value=old;return}
+  const payload=isType?{building_type:next}:{delivery_status:next,distributed_on:next==='delivered'?deliveryDate():null};
+  payload.updated_at=new Date().toISOString();field.disabled=true;
+  try{const r=await sb.from('sev_delivery_addresses').update(payload).eq('id',id).select('id').single();if(v!==deliveryVersion)return;if(r.error||!r.data)throw new Error('update');await loadDeliveryAddresses()}
+  catch(e){if(v===deliveryVersion){field.value=old;field.disabled=false;consumerMessage('deliveryMessage','Tallennus epäonnistui.',true)}}
+});
+el('deliveryPlanPage').addEventListener('click',async ()=>{
+  if(deliveryBusy)return;const ids=deliveryRows.filter(r=>r.delivery_status==='unreviewed'&&r.building_type!=='other').map(r=>r.id);
+  if(!ids.length||!confirm('Merkitäänkö '+ids.length+' näkyvää tarkistamatonta osoitetta jakelusuunnitelmaan? Tämä ei vahvista rakennustyyppiä.'))return;
+  deliveryBusy=true;el('deliveryPlanPage').disabled=true;
+  try{const r=await sb.from('sev_delivery_addresses').update({delivery_status:'planned',distributed_on:null,updated_at:new Date().toISOString()}).in('id',ids).eq('delivery_status','unreviewed').select('id');if(r.error)throw r.error;await loadDeliveryAddresses()}
+  catch(e){consumerMessage('deliveryMessage','Suunnitelman tallennus epäonnistui.',true);el('deliveryPlanPage').disabled=false}
+  finally{deliveryBusy=false}
+});
+function deliveryCSVCell(value){let s=String(value??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+el('deliveryExport').addEventListener('click',async ()=>{
+  if(deliveryBusy)return;
+  const c=deliveryCriteria();if(!c.postcode&&!c.search){consumerMessage('deliveryMessage','Valitse postinumero tai rajaa katu ennen CSV-vientiä.',true);return}
+  if(c.state==='blocked'||c.state==='excluded'){consumerMessage('deliveryMessage','Jakelukiellon tai poissuljennan sisältävää listaa ei viedä jakeluun.',true);return}
+  deliveryBusy=true;el('deliveryExport').disabled=true;
+  consumerMessage('deliveryMessage','Koostetaan rajattua jakelulistaa…');
+  try{
+    const rows=[];
+    for(let i=0;i<5000;i+=500){const r=await deliveryQuery(c).neq('delivery_status','blocked').neq('delivery_status','excluded').neq('building_type','other').order('postal_code').order('street_name').order('id').range(i,i+499);if(r.error)throw r.error;rows.push(...(r.data||[]));if((r.data||[]).length<500)break}
+    if(rows.length>=5000)throw new Error('Rajaa hakua tarkemmin (enintään 4999 osoitetta CSV-vientiin).');
+    if(!rows.length)throw new Error('Ei vietäviä osoitteita.');
+    const lines=[['Osoite','Postinumero','Kunta','Rakennustyyppi','Jakelutila','Jakelupäivä','Lähde','Aineistojulkaisu'],...rows.map(r=>[r.address_label,r.postal_code,'Porvoo',deliveryTypes[r.building_type],deliveryStates[r.delivery_status],r.distributed_on,'Suomen ympäristökeskus (Syke), Ryhti, CC BY 4.0','2025-10-22'])];
+    const blob=new Blob(['\ufeff'+lines.map(a=>a.map(deliveryCSVCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='SEV_Porvoo_jakelulista_'+(c.postcode||'rajattu')+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    consumerMessage('deliveryMessage',rows.length.toLocaleString('fi-FI')+' osoitetta ladattu. Tarkista mainoskiellot jakelupaikalla.');
+  }catch(e){consumerMessage('deliveryMessage',e?.message||'CSV-vienti epäonnistui.',true)}
+  finally{deliveryBusy=false;el('deliveryExport').disabled=false}
+});
+function clearDelivery(){++deliveryVersion;clearTimeout(deliverySearchTimer);deliveryRows=[];deliveryPage=0;deliveryCount=0;el('deliveryList').textContent='';el('deliveryMessage').textContent='';['deliveryTotal','deliveryPlanned','deliveryDone','deliveryDetached'].forEach(id=>el(id).textContent='—');el('deliveryPage').textContent='';for(const id of ['deliveryPostcode','deliverySearch','deliveryType','deliveryState'])el(id).value='';}
+
 const propertyLabels={new:'Selvitettävä',reviewed:'Tarkasteltu',excluded:'Ei jatkoon'};
 function propertyRender(reset=false){
   if(reset)propertyLimit=8;
@@ -186,7 +307,7 @@ const consumerForm=el('consumerForm'),consumerEditor=el('consumerEditor');
 const opt=(items,value)=>Object.entries(items).map(([v,label])=>'<option value="'+escapeHtml(v)+'"'+(v===value?' selected':'')+'>'+escapeHtml(label)+'</option>').join('');
 const consumerMessage=(id,message,bad=false)=>{el(id).textContent=message;el(id).className='consumer-small'+(bad?' consumer-stop':'')};
 function clearConsumerPilot(){
-  ++consumerLoadVersion;++propertyVersion;propertyCandidates=[];propertyLimit=8;el('propertyCards').textContent='';el('propertyCount').textContent='—';el('propertyFilterArea').innerHTML='<option value="">Kaikki alueet</option>';el('propertyFilterStatus').value='';el('propertyMore').classList.add('hidden');consumerMessage('propertyStatus','');consumerAreas=[];consumerLeads=[];consumerForm.reset();consumerEditor.open=false;
+  clearDelivery();++consumerLoadVersion;++propertyVersion;propertyCandidates=[];propertyLimit=8;el('propertyCards').textContent='';el('propertyCount').textContent='—';el('propertyFilterArea').innerHTML='<option value="">Kaikki alueet</option>';el('propertyFilterStatus').value='';el('propertyMore').classList.add('hidden');consumerMessage('propertyStatus','');consumerAreas=[];consumerLeads=[];consumerForm.reset();consumerEditor.open=false;
   el('consumerAreas').textContent='';el('consumerCards').textContent='';el('consumerFormArea').textContent='';el('consumerCount').textContent='';
   ['consumerAreaCount','consumerLeadCount','consumerSalesCount'].forEach(id=>el(id).textContent='—');
   consumerMessage('consumerLoadStatus','');consumerMessage('consumerFormStatus','');
@@ -220,7 +341,7 @@ function consumerRenderLeads(){
 }
 async function loadConsumerPilot(){
   const version=++consumerLoadVersion;
-  void loadPropertyCandidates();
+  void loadDeliveryAddresses(true);void loadPropertyCandidates();
   consumerMessage('consumerLoadStatus','Ladataan rekisteriä…');
   try{
     const [areas,leadsResult]=await Promise.all([sb.from('sev_consumer_areas').select('*').eq('municipality','Porvoo').order('name'),sb.from('sev_consumer_leads').select('*').order('created_at',{ascending:false})]);
